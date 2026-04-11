@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "EverydayAICoach",
-    "slug": "EverydayAICoach",
+    "name": "Everyday AI Coach",
+    "slug": "everyday-ai-coach",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,20 +10,58 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F8F7F4"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.everydayaicoach.app",
+      "buildNumber": "1",
+      "minimumOsVersion": "16.0",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Everyday AI Coach uses your camera to identify plants, birds, and read medicine labels.",
+        "NSPhotoLibraryUsageDescription": "Everyday AI Coach accesses your photos so you can choose an image to analyze.",
+        "NSMicrophoneUsageDescription": "Everyday AI Coach uses your microphone for voice input.",
+        "NSFaceIDUsageDescription": "Everyday AI Coach uses Face ID to protect your Family Setup PIN.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#F8F7F4"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.everydayaicoach.app",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Everyday AI Coach uses your camera to identify plants, birds, and read medicine labels."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Everyday AI Coach accesses your photos so you can choose an image to analyze.",
+          "cameraPermission": "Everyday AI Coach uses your camera to identify plants, birds, and read medicine labels."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0081531d-c458-4899-837d-58a28f545cbe"
+      }
+    },
+    "owner": "divclass01"
   }
 }
