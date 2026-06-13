@@ -19,14 +19,18 @@ export default function SettingsScreen({ navigation, settings, onSettingsChange 
   useEffect(() => { loadData(); }, []);
 
   async function loadData() {
-    const [enabled, pin] = await Promise.all([isBYOKEnabled(), AsyncStorage.getItem(PIN_KEY)]);
-    setByokEnabled(enabled);
-    setHasPin(!!pin);
-    if (enabled) {
-      const { provider, key } = await getBYOKKey();
-      setByokProvider(provider || "anthropic");
-      setByokKey(key || "");
-      setByokSaved(true);
+    try {
+      const [enabled, pin] = await Promise.all([isBYOKEnabled(), AsyncStorage.getItem(PIN_KEY)]);
+      setByokEnabled(enabled);
+      setHasPin(!!pin);
+      if (enabled) {
+        const { provider, key } = await getBYOKKey();
+        setByokProvider(provider || "anthropic");
+        setByokKey(key || "");
+        setByokSaved(true);
+      }
+    } catch (e) {
+      console.error("Failed to load settings data:", e);
     }
   }
 
